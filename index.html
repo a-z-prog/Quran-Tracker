@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#2e7d5b">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>কোরআন ট্র্যাকার</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+<title>Quran Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 html,body{overflow-x:clip;overscroll-behavior-y:contain;touch-action:pan-x pan-y}
 .side{visibility:hidden}
 .side.open{visibility:visible}
-:root{--bg:#f7f5ef;--card:#fff;--ink:#222;--muted:#777;--green:#2e7d5b;--line:#e4e0d4}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1d1c;--card:#252827;--ink:#eee;--muted:#999;--green:#5fbf93;--line:#3a3d3c}}
+:root{--bg:#f4f7f5;--bg2:#f4f7f5;--card:#fff;--ink:#1c2a22;--muted:#6b7a72;--green:#2e7d5b;--line:#e3ebe6}
+@media (prefers-color-scheme:dark){:root{--bg:#101412;--bg2:#101412;--card:#1b221e;--ink:#eef4f0;--muted:#97a69d;--green:#5fbf93;--line:#2c3631}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Noto Sans Bengali',sans-serif}
 .wrap{max-width:720px;margin:auto;padding:16px}
@@ -67,10 +67,24 @@ input[type=number]{width:80px;padding:6px;border:1px solid var(--line);border-ra
 .ver p{margin:6px 0}
 .ver a{color:var(--green)}
 .badge{background:#d9534f;color:#fff;border-radius:10px;min-width:20px;height:20px;font-size:12px;align-items:center;justify-content:center;padding:0 6px;font-weight:700;vertical-align:middle}
+.dstat{font-size:15px;color:var(--green);font-weight:600;margin:4px 0 12px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.rhead{font-weight:700;margin-bottom:10px}
+.rrow{display:flex;gap:10px}
+.rf{flex:1;display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}
+.rf input{width:100%;padding:10px;font-size:16px}
+.rbtns{display:flex;gap:8px;margin-top:12px}
+.rbtns .btn{flex:1;padding:10px}
+.btn.wide{width:100%;margin-top:8px;padding:10px}
 .faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .faq summary{cursor:pointer;font-weight:600}
 .faq p{margin:8px 0 0;color:var(--muted);line-height:1.6}
 .pt{color:var(--muted)}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.nrow{display:flex;justify-content:space-between;align-items:center}
+.npre{color:var(--muted);font-size:14px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ndot{width:10px;height:10px;border-radius:50%;background:#d9534f;display:inline-block}
+.ndate{color:var(--muted)}
 
 .scard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 8px}
 .sico{width:40px;height:40px;border-radius:10px;background:rgba(46,125,91,.15);color:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -80,12 +94,139 @@ input[type=number]{width:80px;padding:6px;border:1px solid var(--line);border-ra
 .sbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
 .sbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#5fbf93);border-radius:6px;transition:width .4s}
 
+.side{display:flex;flex-direction:column;width:300px;max-width:85%;padding:0;box-shadow:4px 0 24px rgba(0,0,0,.18)}
+.shead{background:linear-gradient(135deg,#2e7d5b,#5fbf93);color:#fff;padding:28px 20px 22px;display:flex;align-items:center;gap:14px}
+.sapp{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sname{font-size:18px;font-weight:700}
+.ssub{font-size:13px;opacity:.9;margin-top:2px}
+.sec{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:18px 20px 6px;font-weight:700}
+.side .mi{display:flex;align-items:center;gap:12px;width:100%;padding:12px 20px;border:none;background:none;color:var(--ink);cursor:pointer;font-family:inherit;text-align:left;border-radius:0}
+.side .mi:active{background:var(--line)}
+.mic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.mt{font-size:16px;font-weight:600;display:flex;align-items:center;gap:6px}
+.ms{font-size:13px;color:var(--muted);margin-top:2px}
+.mch{color:var(--muted);display:flex}
+.sfoot{margin-top:auto;padding:16px 20px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.ring-box{background:radial-gradient(circle at 50% 0%,rgba(46,125,91,.18),transparent 65%),var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 10px 14px;margin-top:4px}
+.htxt{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.02em;margin-bottom:4px}
+.pct{color:var(--green)}
+.tabs{display:flex;gap:4px;background:var(--line);border-radius:14px;padding:4px;margin:18px 0}
+.tab{background:transparent;border:none;font-weight:600;color:var(--muted);border-radius:10px;padding:10px;flex:1}
+.tab.on{background:var(--card);color:var(--green);box-shadow:0 2px 6px rgba(0,0,0,.08);border:none}
+.row{border-radius:14px;padding:12px 14px;border:1px solid var(--line);margin-bottom:10px;transition:background .2s,border-color .2s}
+.row.done{background:rgba(46,125,91,.1);border-color:var(--green)}
+.row .name{font-weight:600}
+.row .prog{margin-top:3px}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:8px}
+.bar i{background:linear-gradient(90deg,var(--green),#5fbf93);border-radius:4px}
+.done-btn{border-radius:20px;padding:7px 12px;font-weight:600;font-size:13px;background:var(--card)}
+.done-btn.on{background:var(--green);color:#fff;border-color:var(--green)}
+.scard{box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.sico{background:linear-gradient(135deg,rgba(46,125,91,.2),rgba(95,191,147,.2))}
+
+/* ---- modern home screen ---- */
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{padding:0 16px 32px}
+.hbar{position:sticky;top:0;z-index:20;margin:0 -16px;padding:14px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.htitle{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.hbtn{border:none;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.06);border-radius:14px;width:44px;height:44px}
+.ring-box{background:radial-gradient(120% 80% at 50% 0%,rgba(46,125,91,.20),transparent 60%),var(--card);border:none;border-radius:28px;padding:26px 12px 22px;margin-top:14px;box-shadow:0 12px 32px rgba(46,125,91,.10)}
+.htxt{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:6px}
+.ring{width:230px;height:230px}
+.ring svg{width:230px;height:230px}
+.pct{font-size:46px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.5}
+.sub span{color:var(--green);font-weight:700}
+.scard{border:none;border-radius:22px;padding:16px 18px;margin:14px 0 6px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.sico{width:46px;height:46px;border-radius:14px}
+.stxt{font-size:13px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.stxt b{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--green)}
+.sbar{height:8px;border-radius:8px;margin-top:10px}
+.tabs{border-radius:18px;padding:5px;margin:20px 0 14px}
+.tab{padding:11px;font-size:15px;border-radius:13px}
+.tab.on{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.row{border:none;border-radius:20px;padding:16px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s}
+.row:active{transform:scale(.985)}
+.row.done{background:linear-gradient(135deg,rgba(46,125,91,.14),rgba(46,125,91,.04)),var(--card);box-shadow:inset 0 0 0 1.5px var(--green),0 4px 14px rgba(46,125,91,.12)}
+.row .name{font-size:16px;font-weight:700;letter-spacing:-.005em}
+.row .prog{font-size:13px;margin-top:4px}
+.bar{height:6px;border-radius:6px;margin-top:10px}
+.bar i{border-radius:6px}
+.done-btn{border:none;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;background:var(--line);color:var(--ink);transition:background .2s,color .2s}
+.done-btn.on{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(46,125,91,.3)}
+.badge{box-shadow:0 2px 6px rgba(217,83,79,.4)}
+
+/* ---- home screen matched to menu palette ---- */
+.ring-box{background:linear-gradient(135deg,#2e7d5b,#5fbf93);border:none;border-radius:24px;padding:24px 14px 20px;margin-top:14px;box-shadow:0 10px 28px rgba(46,125,91,.25)}
+.ring-box .htxt{color:rgba(255,255,255,.85)}
+.ring circle:first-child{stroke:rgba(255,255,255,.28)}
+#arc{stroke:#fff}
+.ring .pct{color:#fff}
+.ring .sub{color:rgba(255,255,255,.92)}
+.ring .sub span{color:#fff}
+.scard{background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px rgba(30,60,45,.05)}
+.sico{background:#e8f6ee;color:var(--green)}
+.stxt b{color:var(--ink)}
+.tabs{background:#e8f1ec}
+.tab{color:#557063}
+.tab.on{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(46,125,91,.25)}
+.row{background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px rgba(30,60,45,.05)}
+.row.done{background:#e8f6ee;border-color:#9fd3b8;box-shadow:none}
+.row .name{color:var(--ink)}
+.row .prog{color:var(--muted)}
+.bar{background:#e3ebe6}
+.bar i{background:linear-gradient(90deg,#2e7d5b,#5fbf93)}
+.done-btn{background:#eef4f1;color:var(--green);border:none}
+.done-btn.on{background:var(--green);color:#fff}
+.sh{color:var(--green)}
+
+/* ---- typography & detail screen ---- */
+body,button,input{font-family:'Inter','Hind Siliguri',system-ui,sans-serif}
+.btn{border-radius:999px;padding:9px 16px;font-weight:600;border:1px solid var(--line);background:var(--card)}
+.top{gap:12px;margin:10px 0 14px}
+.top h2{font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.top .btn{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.dstat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:8px 0 14px;box-shadow:0 2px 10px rgba(30,60,45,.05)}
+.dtxt{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--ink);font-weight:600}
+.dtxt b{color:var(--green);font-size:20px;font-weight:800}
+.dbar{height:8px;border-radius:8px;background:#e3ebe6;margin-top:12px;overflow:hidden}
+.dbar i{display:block;height:100%;background:linear-gradient(90deg,#2e7d5b,#5fbf93);border-radius:8px;transition:width .3s}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 2px 10px rgba(30,60,45,.05)}
+.rhead{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.rrow{gap:12px}
+.rf{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--muted);gap:6px}
+.rf input{border:1.5px solid var(--line);border-radius:14px;background:#f7faf8;color:var(--ink);font-size:18px;font-weight:700;padding:12px 14px;width:100%}
+.rf input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,91,.15)}
+.rbtns{gap:10px;margin-top:14px}
+.rbtns .btn{border-radius:14px;padding:13px;font-weight:700;font-size:15px;border:none}
+.rbtns .btn.g{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(46,125,91,.25)}
+.rbtns .btn:not(.g){background:#e8f6ee;color:var(--green)}
+.btn.wide{background:transparent;color:var(--green);border:1.5px solid var(--green);border-radius:14px;font-weight:700;padding:13px;margin-top:10px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin:14px 0 4px}
+.sh{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:22px 0 10px;color:var(--green);font-weight:800}
+.ayah{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px 10px 44px;margin-bottom:10px;box-shadow:0 2px 8px rgba(30,60,45,.04);font-size:28px;line-height:2.2;position:relative;transition:background .2s,border-color .2s}
+.ayah.on{background:#e8f6ee;border-color:#9fd3b8}
+.ayah.on::before{content:'\2713';position:absolute;left:12px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ayah .no{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);background:#eef4f1;border-radius:999px;padding:2px 9px;margin-right:8px;font-weight:700}
+
+.wrap{padding-bottom:110px}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;align-items:center;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.05)}
+.bnav.hide{display:none}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:none;color:var(--muted);font-size:12px;font-weight:600;padding:4px 0;cursor:pointer;font-family:inherit}
+.ni{width:56px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.nb.on{color:var(--green)}
+.nb.on .ni{background:#e8f6ee}
+.msum{font-size:14px;font-weight:700;color:var(--green);margin:4px 0 12px}
+.empty{text-align:center;color:var(--muted);padding:48px 16px;line-height:1.7;font-size:15px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="hbar"><button class="hbtn" id="menuBtn" aria-label="মেনু" style="position:relative"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="badge" id="menuBadge" style="display:none;position:absolute;top:-6px;right:-6px"></span></button><span class="htitle">কোরআন ট্র্যাকার</span></div>
+<div class="hbar"><button class="hbtn" id="menuBtn" aria-label="Menu" style="position:relative"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="badge" id="menuBadge" style="display:none;position:absolute;top:-6px;right:-6px"></span></button><span class="htitle">Quran Tracker</span></div>
+  <div id="homeView">
   <div class="ring-box">
+    <div class="htxt">Your memorization progress</div>
     <div class="ring">
       <svg viewBox="0 0 240 240">
         <circle cx="120" cy="120" r="110" fill="none" stroke="var(--line)" stroke-width="16"/>
@@ -106,45 +247,56 @@ input[type=number]{width:80px;padding:6px;border:1px solid var(--line);border-ra
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
     </div>
     <div class="sinfo">
-      <div class="stxt"><span>Memorized (সূরা)</span><b id="sCount">0/114</b></div>
+      <div class="stxt"><span>Memorized surahs</span><b id="sCount">0/114</b></div>
       <div class="sbar"><i id="sBar"></i></div>
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab on" data-mode="surah">সূরা</button>
-    <button class="tab" data-mode="para">পারা</button>
-  </div>
+</div>
 
   <div id="listView"></div>
 
   <div id="detailView" class="hidden">
     <div class="top">
-      <button class="btn" id="backBtn">← ফিরে যান</button>
+      <button class="btn" id="backBtn">← Back to list</button>
       <h2 id="detailTitle"></h2>
     </div>
-    <div class="rangebox">
-      থেকে <input type="number" id="fromIn" min="1" value="1">
-      পর্যন্ত <input type="number" id="toIn" min="1" value="1">
-      <button class="btn g" id="selRange">নির্বাচন করুন</button>
-      <button class="btn" id="unselRange">মুছুন</button>
+    <div class="dstat" id="dStat"></div>
+    <div class="rcard">
+      <div class="rhead">Mark a range of ayahs</div>
+      <div class="rrow">
+        <label class="rf">From<input type="number" id="fromIn" min="1" value="1"></label>
+        <label class="rf">To<input type="number" id="toIn" min="1" value="1"></label>
+      </div>
+      <div class="rbtns">
+        <button class="btn g" id="selRange">Mark range</button>
+        <button class="btn" id="unselRange">Unmark range</button>
+      </div>
+      <button class="btn wide" id="allBtn">Mark whole surah</button>
     </div>
-    <div class="note">আয়াতে ট্যাপ করে মুখস্থ চিহ্নিত বা বাতিল করুন। নম্বর ওই সূরা/পারার ভেতরের ক্রম অনুযায়ী।</div>
+    <div class="note">Tap any ayah to mark or unmark it.</div>
     <div id="ayahList"></div>
   </div>
 </div>
 
+<nav class="bnav" id="bnav">
+  <button class="nb" data-base="home"><span class="ni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
+  <button class="nb" data-base="surah"><span class="ni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>Surah</button>
+  <button class="nb" data-base="para"><span class="ni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Juz</button>
+  <button class="nb" data-base="mem"><span class="ni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg></span>Memorized</button>
+</nav>
 <div class="overlay" id="ov"></div>
 <aside class="side" id="side">
-  <div class="side-head"><b>Quran Tracker</b></div>
-  <h3>তথ্য ও সহায়তা</h3>
-  <button class="item" data-p="notif">নোটিফিকেশন <span class="badge" id="notifBadge" style="display:none;margin-left:6px"></span></button>
-  <button class="item" data-p="help">সাহায্য ও প্রশ্নোত্তর</button>
-  <button class="item" data-p="share">অ্যাপ শেয়ার করুন</button>
-  <button class="item" data-p="about">অ্যাপ সম্পর্কে</button>
+  <div class="shead"><div class="sapp"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div><div class="sname">Quran Tracker</div><div class="ssub">Track your memorization</div></div></div>
+  <div class="sec">Information &amp; Support</div>
+  <button class="item mi" data-p="notif"><span class="mic" style="background:#fdecea;color:#d64541"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="mtx"><span class="mt">Notifications<span class="badge" id="notifBadge" style="display:none"></span></span><span class="ms">Updates and release notes</span></span><span class="mch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
+  <button class="item mi" data-p="help"><span class="mic" style="background:#e8f1fb;color:#2f6fb5"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="mtx"><span class="mt">Help &amp; FAQ</span><span class="ms">Answers to common questions</span></span><span class="mch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
+  <button class="item mi" data-p="share"><span class="mic" style="background:#e8f6ee;color:#2e7d5b"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></span><span class="mtx"><span class="mt">Share App</span><span class="ms">Invite friends to track too</span></span><span class="mch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
+  <button class="item mi" data-p="about"><span class="mic" style="background:#f0ebfa;color:#7a52c2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span class="mtx"><span class="mt">About</span><span class="ms">Version and contact</span></span><span class="mch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
+  <div class="sfoot" id="sfoot">Razin's Project</div>
 </aside>
 <section class="panel" id="panel">
-  <div class="top"><button class="btn" id="pBack">← ফিরে যান</button><h2 id="pTitle"></h2></div>
+  <div class="top"><button class="btn" id="pBack">← Back</button><h2 id="pTitle"></h2></div>
   <div id="pBody"></div>
 </section>
 <script>
@@ -188,31 +340,42 @@ function updateRing(){
   document.getElementById('sBar').style.width = (done / 114 * 100) + '%';
 }
 
+function renderMem(){
+  const view = document.getElementById('listView');
+  const done = [];
+  for (let s = 1; s <= 114; s++) {
+    const st = OFF[s-1], en = OFF[s], n = en - st;
+    if (rangeCount(st, en) === n) done.push({s, st, en, n});
+  }
+  if (!done.length) { view.innerHTML = '<div class="empty">No surahs completed yet.<br>Completed surahs will appear here.</div>'; return; }
+  view.innerHTML = `<div class="msum">${done.length} of 114 surahs completed</div>` + done.map(d => `<div class="row done" data-start="${d.st}" data-end="${d.en}" data-title="Surah ${d.s}"><div class="info"><div class="name">${d.s}. ${SURAH_NAMES[d.s-1]}</div><div class="prog">${d.n} ayahs · Completed ✓</div></div></div>`).join('');
+}
 function renderList(){
   const view = document.getElementById('listView');
+  if (mode === 'mem') { renderMem(); return; }
   const rows = [];
   if (mode === 'surah') {
     for (let s = 1; s <= 114; s++) {
       const start = OFF[s-1], end = OFF[s], n = end - start;
-      rows.push({start, end, title: `${s}. ${SURAH_NAMES[s-1]}`, sub: `${n} আয়াত`, detail: `সূরা ${s}`});
+      rows.push({start, end, title: `${s}. ${SURAH_NAMES[s-1]}`, sub: `${n} ayahs`, detail: `Surah ${s}`});
     }
   } else {
     for (let j = 0; j < 30; j++) {
       const start = JUZ_IDX[j], end = j < 29 ? JUZ_IDX[j+1] : TOTAL;
-      rows.push({start, end, title: `পারা ${j+1}`, sub: `${end-start} আয়াত`, detail: `পারা ${j+1}`});
+      rows.push({start, end, title: `Juz ${j+1}`, sub: `${end-start} ayahs`, detail: `Juz ${j+1}`});
     }
   }
   view.innerHTML = rows.map(r => {
     const n = r.end - r.start, c = rangeCount(r.start, r.end);
     const pc = n ? (c/n*100) : 0;
     const complete = c === n;
-    return `<div class="row" data-start="${r.start}" data-end="${r.end}" data-title="${r.detail}">
+    return `<div class="row${complete?' done':''}" data-start="${r.start}" data-end="${r.end}" data-title="${r.detail}">
       <div class="info">
         <div class="name">${r.title}</div>
-        <div class="prog">${r.sub} · মুখস্থ ${c}/${n}</div>
+        <div class="prog">${r.sub} · Memorized ${c}/${n}</div>
         <div class="bar"><i style="width:${pc}%"></i></div>
       </div>
-      <button class="done-btn ${complete?'on':''}" data-done="1">${complete?'সম্পন্ন ✓':'সম্পন্ন চিহ্নিত'}</button>
+      <button class="done-btn ${complete?'on':''}" data-done="1">${complete?'Completed ✓':'Mark complete'}</button>
     </div>`;
   }).join('');
   updateRing();
@@ -230,14 +393,6 @@ document.getElementById('listView').addEventListener('click', e => {
     openDetail(start, end, row.dataset.title);
   }
 });
-
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
-  t.classList.add('on');
-  mode = t.dataset.mode;
-  showList();
-  renderList();
-}));
 
 function showList(){
   document.getElementById('detailView').classList.add('hidden');
@@ -264,16 +419,17 @@ function openDetail(start, end, title){
   document.getElementById('toIn').max = detailItems.length;
   document.getElementById('fromIn').value = 1;
   document.getElementById('toIn').value = detailItems.length;
+  updateDetailStat();
 
   let html = '', lastS = null;
   detailItems.forEach(it => {
-    if (it.s !== lastS) { html += `<div class="sh">সূরা ${it.s}. ${SURAH_NAMES[it.s-1]}</div>`; lastS = it.s; }
+    if (it.s !== lastS) { html += `<div class="sh">Surah ${it.s}. ${SURAH_NAMES[it.s-1]}</div>`; lastS = it.s; }
     html += `<div class="ayah ${selected.has(it.g)?'on':''}" data-g="${it.g}">
       <span data-txt="${it.s}:${it.a}">…</span><span class="no">﴿${it.a}﴾</span></div>`;
   });
   document.getElementById('ayahList').innerHTML = html;
 
-  history.pushState({v:'detail', base:'detail'}, '');
+  history.pushState({base:'detail', from: mode}, '');
   applyView(history.state);
   window.scrollTo(0, 0);
 
@@ -283,7 +439,7 @@ function openDetail(start, end, title){
     res.forEach(({s, t}) => {
       document.querySelectorAll(`[data-txt^="${s}:"]`).forEach(el => {
         const a = +el.dataset.txt.split(':')[1];
-        el.textContent = t ? (t[a-1] || '') : '(টেক্সট লোড করা যায়নি, ইন্টারনেট চেক করুন)';
+        el.textContent = t ? (t[a-1] || '') : '(Text could not load. Check your internet connection.)';
       });
     });
   });
@@ -295,9 +451,15 @@ document.getElementById('ayahList').addEventListener('click', e => {
   const g = +el.dataset.g;
   selected.has(g) ? selected.delete(g) : selected.add(g);
   el.classList.toggle('on', selected.has(g));
-  save(); updateRing();
+  save(); updateRing(); updateDetailStat();
 });
 
+function updateDetailStat(){
+  const n = detailItems.length;
+  const c = detailItems.filter(it => selected.has(it.g)).length;
+  const pct = n ? (c / n * 100) : 0;
+  document.getElementById('dStat').innerHTML = `<div class="dtxt"><span>${c} of ${n} ayahs memorized</span><b>${pct.toFixed(0)}%</b></div><div class="dbar"><i style="width:${pct}%"></i></div>`;
+}
 function applyRange(add){
   const from = Math.max(1, +document.getElementById('fromIn').value || 1);
   const to = Math.min(detailItems.length, +document.getElementById('toIn').value || detailItems.length);
@@ -308,41 +470,50 @@ function applyRange(add){
   document.querySelectorAll('#ayahList .ayah').forEach(el => {
     el.classList.toggle('on', selected.has(+el.dataset.g));
   });
-  save(); updateRing();
+  save(); updateRing(); updateDetailStat();
 }
 document.getElementById('selRange').addEventListener('click', () => applyRange(true));
 document.getElementById('unselRange').addEventListener('click', () => applyRange(false));
+document.getElementById('allBtn').addEventListener('click', () => {
+  document.getElementById('fromIn').value = 1;
+  document.getElementById('toIn').value = detailItems.length;
+  applyRange(true);
+});
 document.getElementById('backBtn').addEventListener('click', () => { detailToken++; history.back(); });
 
 updateRing();
 renderList();
-const APP_VERSION = '1.2.1';
+const APP_VERSION = '1.4.0';
 
-// নতুন সংস্করণ এলে এই তালিকার উপরে নতুন এন্ট্রি যোগ করুন
+// When a new version is released, add its entry at the top of this list
 const NOTES = [
-  {v:'1.2.1', date:'০৮ ডিসেম্বর ২০২৬', items:['ফোনের ব্যাক বাটন চাপলে এখন সূরা, মেনু বা অন্য পাতা থেকে আগের পাতায় ফেরা যাবে, অ্যাপ বন্ধ হবে না।','দুই আঙ্গুল দিয়ে জুম করা বন্ধ করা হয়েছে।']},
-  {v:'1.2.0', date:'০৮ ডিসেম্বর ২০২৬', items:['বাম কোণে মেনু বার যোগ হয়েছে।','তথ্য ও সহায়তা বিভাগে নোটিফিকেশন, সাহায্য ও প্রশ্নোত্তর, অ্যাপ শেয়ার করুন ও অ্যাপ সম্পর্কে যোগ হয়েছে।']},
-  {v:'1.1.1', date:'০৮ ডিসেম্বর ২০২৬', items:['বৃত্তের নিচে সূরা প্রগ্রেস বার যোগ হয়েছে, যা কতটি সূরা সম্পূর্ণ মুখস্থ তা X/114 আকারে দেখায়।']},
-  {v:'1.1.0', date:'০৮ ডিসেম্বর ২০২৬', items:['অ্যাপ হিসেবে ফোনের হোম স্ক্রিনে ইনস্টল করার সুবিধা যোগ হয়েছে।','ইন্টারনেট ছাড়াও অ্যাপ খোলা যাবে।']},
-  {v:'1.0.0', date:'০৮ ডিসেম্বর ২০২৬', items:['কোরআন ট্র্যাকারের প্রথম সংস্করণ।','সূরা ও পারার তালিকা, আয়াত সিলেক্ট করা, এবং পুরো সূরা বা পারা সম্পন্ন চিহ্নিত করা।']}
+  {v:'1.4.0', date:'08 Dec 2026', items:['Home now shows progress only.','Added a bottom navigation bar with Home, Surah, Juz, and Memorized.','The Memorized tab lists all completed surahs.']},
+  {v:'1.3.0', date:'08 Dec 2026', items:['Notifications are now listed individually. Tap a message to read it in full.','Unread messages are marked with a red dot.']},
+  {v:'1.2.1', date:'08 Dec 2026', items:['Fixed back navigation so it returns to the previous screen instead of closing the app.','Fixed two-finger zoom.']},
+  {v:'1.2.0', date:'08 Dec 2026', items:['Added a side menu with Notifications, Help & FAQ, Share App, and About.']},
+  {v:'1.1.1', date:'08 Dec 2026', items:['Added a progress indicator showing completed surahs out of 114.']},
+  {v:'1.1.0', date:'08 Dec 2026', items:['Added home screen installation and offline access.']},
+  {v:'1.0.0', date:'08 Dec 2026', items:['Initial release. Track memorized ayahs by surah or juz.']}
 ];
 
-// প্রশ্নোত্তর: [প্রশ্ন, উত্তর]। এখানে বদলে নিতে পারবেন
+// FAQ: [question, answer]. Edit here to change them
 const FAQ = [
-  ['নির্বাচন কি অন্য ফোনে যাবে?','এখন যাবে না। নির্বাচন শুধু যে ব্রাউজারে কাজ করছেন সেখানে সেভ থাকে।'],
-  ['আয়াত লোড হচ্ছে না কেন?','আয়াত ইন্টারনেট থেকে আসে। ইন্টারনেট সংযোগ চালু আছে কি না দেখুন।'],
-  ['ব্রাউজারের ডেটা মুছলে কী হবে?','তখন সেভ করা নির্বাচনও মুছে যাবে।'],
-  ['নতুন সংস্করণ কীভাবে পাবো?','অ্যাপটি বন্ধ করে আবার খুললে নতুন সংস্করণ দেখা যাবে।']
+  ['Will my selections sync to other devices?','Not yet. Selections are saved only in the browser you are using.'],
+  ['Why are the ayahs not loading?','Ayah text is loaded from the internet. Please check your connection.'],
+  ['What happens if I clear browser data?','Your saved selections will also be deleted.'],
+  ['How do I get the latest version?','Close the app and open it again to see the latest version.']
 ];
 
-const SEEN_KEY = 'quranSeenV';
-function getSeen(){ try { return localStorage.getItem(SEEN_KEY); } catch(e) { return null; } }
-function unseenCount(){
-  const seen = getSeen();
-  if (!seen) return NOTES.length;
-  const i = NOTES.findIndex(n => n.v === seen);
-  return i < 0 ? NOTES.length : i;
+const SEEN_KEY = 'quranSeenList';
+function getSeenList(){
+  try { const a = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null'); if (Array.isArray(a)) return a; } catch(e) {}
+  try {
+    const old = localStorage.getItem('quranSeenV');
+    if (old) { const i = NOTES.findIndex(n => n.v === old); return i < 0 ? [] : NOTES.slice(i).map(n => n.v); }
+  } catch(e) {}
+  return [];
 }
+function unseenCount(){ const seen = getSeenList(); return NOTES.filter(n => !seen.includes(n.v)).length; }
 function renderBadges(){
   const c = unseenCount();
   ['menuBadge','notifBadge'].forEach(id => {
@@ -351,61 +522,92 @@ function renderBadges(){
     el.style.display = c > 0 ? 'inline-flex' : 'none';
   });
 }
-function markSeen(){ try { localStorage.setItem(SEEN_KEY, NOTES[0].v); } catch(e) {} renderBadges(); }
+function markSeen(v){
+  const seen = getSeenList();
+  if (!seen.includes(v)) { seen.push(v); try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch(e) {} }
+  renderBadges();
+}
 
-function curState(){ return history.state || {v:'list', base:'list'}; }
+let noteOpen = false;
+function curState(){ return history.state || {base:'home'}; }
 
 function applyView(st){
-  const detail = st.base === 'detail';
-  document.getElementById('detailView').classList.toggle('hidden', !detail);
-  document.getElementById('listView').classList.toggle('hidden', detail);
-  document.querySelector('.tabs').classList.toggle('hidden', detail);
+  const base = st.base || 'home';
+  const isDetail = base === 'detail';
+  const isList = base === 'surah' || base === 'para' || base === 'mem';
+  if (isList) { mode = base; renderList(); }
+  document.getElementById('homeView').classList.toggle('hidden', base !== 'home');
+  document.getElementById('listView').classList.toggle('hidden', !isList);
+  document.getElementById('detailView').classList.toggle('hidden', !isDetail);
+  document.getElementById('bnav').classList.toggle('hide', isDetail);
+  const active = isDetail ? st.from : base;
+  document.querySelectorAll('.nb').forEach(b => b.classList.toggle('on', b.dataset.base === active));
   const side = st.v === 'side';
   document.getElementById('side').classList.toggle('open', side);
   document.getElementById('ov').classList.toggle('show', side);
   const panel = st.v === 'panel';
+  if (!panel) noteOpen = false;
   if (panel) buildPanel(st.p);
   document.getElementById('panel').classList.toggle('show', panel);
 }
+function navTo(base){ history.pushState({base}, ''); applyView(history.state); }
+document.querySelectorAll('.nb').forEach(b => b.onclick = () => navTo(b.dataset.base));
 
-window.addEventListener('popstate', e => applyView(e.state || {v:'list', base:'list'}));
+window.addEventListener('popstate', e => applyView(e.state || {base:'home'}));
 
 function esc(t){ return t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function buildPanel(p){
   let title = '', body = '';
   if (p === 'notif') {
-    title = 'নোটিফিকেশন';
-    markSeen();
-    body = NOTES.map(n => `<div class="ver"><div class="vh"><b>সংস্করণ ${n.v}</b>${n.date ? `<small>${n.date}</small>` : ''}</div><ul>${n.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+    title = 'Notifications';
+    const seen = getSeenList();
+    body = NOTES.map(n => `<div class="ncard" data-v="${n.v}"><div class="nrow"><b>Version ${n.v}</b>${seen.includes(n.v) ? '' : '<span class="ndot"></span>'}</div><div class="npre">${esc(n.items[0])}</div></div>`).join('');
   } else if (p === 'help') {
-    title = 'সাহায্য ও প্রশ্নোত্তর';
+    title = 'Help & FAQ';
     body = FAQ.map(([q,a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   } else if (p === 'share') {
-    title = 'অ্যাপ শেয়ার করুন';
-    body = `<p class="pt">বন্ধুদের সাথে এই অ্যাপের লিংক শেয়ার করুন।</p><button class="btn g" id="doShare">শেয়ার করুন</button>`;
+    title = 'Share App';
+    body = `<p class="pt">Share this app with your friends.</p><button class="btn g" id="doShare">Share</button>`;
   } else if (p === 'about') {
-    title = 'অ্যাপ সম্পর্কে';
-    body = `<div class="ver"><p><b>অ্যাপের নাম:</b> কোরআন ট্র্যাকার</p><p><b>তৈরি করেছেন:</b> Razin's Project</p><p><b>সংস্করণ:</b> ${APP_VERSION}</p><p><b>যোগাযোগ:</b> <a href="mailto:mhrajin90@gmail.com">mhrajin90@gmail.com</a></p></div>`;
+    title = 'About';
+    body = `<div class="ver"><p><b>App name:</b> Quran Tracker</p><p><b>Created by:</b> Razin's Project</p><p><b>Version:</b> ${APP_VERSION}</p><p><b>Contact:</b> <a href="mailto:mhrajin90@gmail.com">mhrajin90@gmail.com</a></p></div>`;
   }
   document.getElementById('pTitle').textContent = title;
   document.getElementById('pBody').innerHTML = body;
   const sh = document.getElementById('doShare');
   if (sh) sh.onclick = async () => {
     const url = 'https://a-z-prog.github.io/Quran-Tracker/';
-    if (navigator.share) { try { await navigator.share({title:'কোরআন ট্র্যাকার', text:'কোরআন মুখস্থ ট্র্যাক করার অ্যাপ', url}); } catch(e) {} }
-    else { try { await navigator.clipboard.writeText(url); alert('লিংক কপি হয়েছে'); } catch(e) { alert(url); } }
+    if (navigator.share) { try { await navigator.share({title:'Quran Tracker', text:'An app to track Quran memorization', url}); } catch(e) {} }
+    else { try { await navigator.clipboard.writeText(url); alert('Link copied'); } catch(e) { alert(url); } }
   };
 }
 
-document.getElementById('menuBtn').onclick = () => { history.pushState({v:'side', base: curState().base}, ''); applyView(history.state); };
+document.getElementById('menuBtn').onclick = () => { history.pushState(Object.assign({}, curState(), {v:'side'}), ''); applyView(history.state); };
 document.getElementById('ov').onclick = () => history.back();
-document.getElementById('pBack').onclick = () => history.back();
+function showNote(v){
+  const n = NOTES.find(x => x.v === v);
+  if (!n) return;
+  markSeen(n.v);
+  noteOpen = true;
+  document.getElementById('pTitle').textContent = 'Version ' + n.v;
+  document.getElementById('pBody').innerHTML = `<div class="ver">${n.date ? `<small class="ndate">${n.date}</small>` : ''}<ul>${n.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`;
+}
+document.getElementById('pBody').addEventListener('click', e => {
+  const c = e.target.closest('.ncard');
+  if (c) showNote(c.dataset.v);
+});
+document.getElementById('pBack').onclick = () => {
+  if (noteOpen) { noteOpen = false; buildPanel('notif'); }
+  else history.back();
+};
 document.querySelectorAll('.side .item').forEach(b => b.onclick = () => {
-  history.replaceState({v:'panel', base: curState().base, p: b.dataset.p}, '');
+  history.replaceState(Object.assign({}, curState(), {v:'panel', p: b.dataset.p}), '');
   applyView(history.state);
 });
 renderBadges();
+applyView(curState());
+document.getElementById('sfoot').textContent = 'Version ' + APP_VERSION + '  ·  Razin\'s Project';
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
