@@ -1,4 +1,4 @@
-const CACHE = 'quran-tracker-v7';
+const CACHE = 'quran-tracker-v16';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
