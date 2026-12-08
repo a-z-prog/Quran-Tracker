@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.azprog.quran",
+        "sha256_cert_fingerprints": ["7E:15:1E:8D:87:34:44:77:59:15:39:6B:C8:F7:30:03:03:66:1F:97:6E:17:E0:83:F3:E1:1A:D5:9A:D4:54:0D"]
+      }
+    }]
