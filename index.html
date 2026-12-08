@@ -2,14 +2,14 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#2e7d5b">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>কোরআন ট্র্যাকার</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
 <style>
-html,body{overflow-x:clip;overscroll-behavior-y:contain;touch-action:manipulation}
+html,body{overflow-x:clip;overscroll-behavior-y:contain;touch-action:pan-x pan-y}
 .side{visibility:hidden}
 .side.open{visibility:visible}
 :root{--bg:#f7f5ef;--card:#fff;--ink:#222;--muted:#777;--green:#2e7d5b;--line:#e4e0d4}
@@ -273,9 +273,8 @@ function openDetail(start, end, title){
   });
   document.getElementById('ayahList').innerHTML = html;
 
-  document.getElementById('listView').classList.add('hidden');
-  document.querySelector('.tabs').classList.add('hidden');
-  document.getElementById('detailView').classList.remove('hidden');
+  history.pushState({v:'detail', base:'detail'}, '');
+  applyView(history.state);
   window.scrollTo(0, 0);
 
   const surahs = [...new Set(detailItems.map(i => i.s))];
@@ -313,14 +312,15 @@ function applyRange(add){
 }
 document.getElementById('selRange').addEventListener('click', () => applyRange(true));
 document.getElementById('unselRange').addEventListener('click', () => applyRange(false));
-document.getElementById('backBtn').addEventListener('click', () => { detailToken++; showList(); });
+document.getElementById('backBtn').addEventListener('click', () => { detailToken++; history.back(); });
 
 updateRing();
 renderList();
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.2.1';
 
 // নতুন সংস্করণ এলে এই তালিকার উপরে নতুন এন্ট্রি যোগ করুন
 const NOTES = [
+  {v:'1.2.1', date:'০৮ ডিসেম্বর ২০২৬', items:['ফোনের ব্যাক বাটন চাপলে এখন সূরা, মেনু বা অন্য পাতা থেকে আগের পাতায় ফেরা যাবে, অ্যাপ বন্ধ হবে না।','দুই আঙ্গুল দিয়ে জুম করা বন্ধ করা হয়েছে।']},
   {v:'1.2.0', date:'০৮ ডিসেম্বর ২০২৬', items:['বাম কোণে মেনু বার যোগ হয়েছে।','তথ্য ও সহায়তা বিভাগে নোটিফিকেশন, সাহায্য ও প্রশ্নোত্তর, অ্যাপ শেয়ার করুন ও অ্যাপ সম্পর্কে যোগ হয়েছে।']},
   {v:'1.1.1', date:'০৮ ডিসেম্বর ২০২৬', items:['বৃত্তের নিচে সূরা প্রগ্রেস বার যোগ হয়েছে, যা কতটি সূরা সম্পূর্ণ মুখস্থ তা X/114 আকারে দেখায়।']},
   {v:'1.1.0', date:'০৮ ডিসেম্বর ২০২৬', items:['অ্যাপ হিসেবে ফোনের হোম স্ক্রিনে ইনস্টল করার সুবিধা যোগ হয়েছে।','ইন্টারনেট ছাড়াও অ্যাপ খোলা যাবে।']},
@@ -353,17 +353,26 @@ function renderBadges(){
 }
 function markSeen(){ try { localStorage.setItem(SEEN_KEY, NOTES[0].v); } catch(e) {} renderBadges(); }
 
-function openSide(o){
-  document.getElementById('side').classList.toggle('open', o);
-  document.getElementById('ov').classList.toggle('show', o);
+function curState(){ return history.state || {v:'list', base:'list'}; }
+
+function applyView(st){
+  const detail = st.base === 'detail';
+  document.getElementById('detailView').classList.toggle('hidden', !detail);
+  document.getElementById('listView').classList.toggle('hidden', detail);
+  document.querySelector('.tabs').classList.toggle('hidden', detail);
+  const side = st.v === 'side';
+  document.getElementById('side').classList.toggle('open', side);
+  document.getElementById('ov').classList.toggle('show', side);
+  const panel = st.v === 'panel';
+  if (panel) buildPanel(st.p);
+  document.getElementById('panel').classList.toggle('show', panel);
 }
-document.getElementById('menuBtn').onclick = () => openSide(true);
-document.getElementById('ov').onclick = () => openSide(false);
+
+window.addEventListener('popstate', e => applyView(e.state || {v:'list', base:'list'}));
 
 function esc(t){ return t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
-function showPanel(p){
-  openSide(false);
+function buildPanel(p){
   let title = '', body = '';
   if (p === 'notif') {
     title = 'নোটিফিকেশন';
@@ -381,7 +390,6 @@ function showPanel(p){
   }
   document.getElementById('pTitle').textContent = title;
   document.getElementById('pBody').innerHTML = body;
-  document.getElementById('panel').classList.add('show');
   const sh = document.getElementById('doShare');
   if (sh) sh.onclick = async () => {
     const url = 'https://a-z-prog.github.io/Quran-Tracker/';
@@ -389,9 +397,15 @@ function showPanel(p){
     else { try { await navigator.clipboard.writeText(url); alert('লিংক কপি হয়েছে'); } catch(e) { alert(url); } }
   };
 }
-document.querySelectorAll('.side .item').forEach(b => b.onclick = () => showPanel(b.dataset.p));
+
+document.getElementById('menuBtn').onclick = () => { history.pushState({v:'side', base: curState().base}, ''); applyView(history.state); };
+document.getElementById('ov').onclick = () => history.back();
+document.getElementById('pBack').onclick = () => history.back();
+document.querySelectorAll('.side .item').forEach(b => b.onclick = () => {
+  history.replaceState({v:'panel', base: curState().base, p: b.dataset.p}, '');
+  applyView(history.state);
+});
 renderBadges();
-document.getElementById('pBack').onclick = () => document.getElementById('panel').classList.remove('show');
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
